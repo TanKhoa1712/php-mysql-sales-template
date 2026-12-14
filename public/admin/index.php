@@ -1,6 +1,9 @@
 <?php
 $pageTitle = 'Quản trị hệ thống';
 
+require_once '/var/www/src/includes/admin/auth.php';
+requireAdminRole(['admin', 'staff']);
+
 require_once '/var/www/src/includes/admin/header.php';
 require_once '/var/www/src/includes/admin/navbar.php';
 ?>
@@ -54,6 +57,15 @@ require_once '/var/www/src/includes/admin/navbar.php';
                 <span class="admin-module-label">VẬN CHUYỂN</span>
                 <strong>Nhà vận chuyển</strong>
                 <span class="admin-module-description">Quản lý đối tác giao nhận đơn hàng</span>
+                <span class="admin-module-arrow" aria-hidden="true">→</span>
+            </a>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <a class="admin-module-card" href="/admin/suppliers/">
+                <span class="admin-module-icon admin-module-icon-blue">◇</span>
+                <span class="admin-module-label">ĐỐI TÁC</span>
+                <strong>Nhà cung cấp</strong>
+                <span class="admin-module-description">Quản lý thông tin nhà cung cấp sản phẩm</span>
                 <span class="admin-module-arrow" aria-hidden="true">→</span>
             </a>
         </div>

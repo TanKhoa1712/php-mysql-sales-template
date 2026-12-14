@@ -44,6 +44,18 @@ CREATE TABLE employees (
 ) CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
+CREATE TABLE admin_users (
+    AdminID INT AUTO_INCREMENT PRIMARY KEY,
+    Email VARCHAR(255) NOT NULL UNIQUE,
+    DisplayName VARCHAR(100) NOT NULL,
+    PasswordHash VARCHAR(255) NOT NULL,
+    Role ENUM('admin', 'staff') NOT NULL,
+    IsActive BOOLEAN NOT NULL DEFAULT TRUE,
+    CreatedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    LastLoginAt DATETIME NULL
+) CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
 CREATE TABLE shippers (
     ShipperID INT AUTO_INCREMENT PRIMARY KEY,
     ShipperName VARCHAR(100) NOT NULL,

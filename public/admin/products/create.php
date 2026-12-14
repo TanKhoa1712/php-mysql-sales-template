@@ -2,6 +2,8 @@
 
 $pageTitle = 'Thêm sản phẩm';
 
+require_once '/var/www/src/includes/admin/auth.php';
+requireAdminRole(['admin']);
 require_once '/var/www/src/config/database.php';
 
 $error = '';
@@ -278,6 +280,7 @@ require_once '/var/www/src/includes/admin/navbar.php';
     <?php endif; ?>
 
     <form method="post" enctype="multipart/form-data">
+        <?= adminCsrfField() ?>
 
         <div class="row g-3">
             <div class="col-md-6">

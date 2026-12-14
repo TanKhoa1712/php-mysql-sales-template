@@ -2,6 +2,8 @@
 
 $pageTitle = 'Quản lý đơn hàng';
 
+require_once '/var/www/src/includes/admin/auth.php';
+requireAdminRole(['admin', 'staff']);
 require_once '/var/www/src/config/database.php';
 
 $sql = "

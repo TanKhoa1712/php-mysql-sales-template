@@ -2,6 +2,8 @@
 
 $pageTitle = 'Quản lý danh mục';
 
+require_once '/var/www/src/includes/admin/auth.php';
+requireAdminRole(['admin']);
 require_once '/var/www/src/config/database.php';
 
 $sql = "
@@ -75,6 +77,7 @@ require_once '/var/www/src/includes/admin/navbar.php';
                         class="d-inline"
                         onsubmit="return confirm('Bạn có chắc muốn xóa danh mục này?');"
                             >
+                        <?= adminCsrfField() ?>
                         <input
                             type="hidden"
                             name="id"

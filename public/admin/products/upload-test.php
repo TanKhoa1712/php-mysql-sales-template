@@ -1,5 +1,7 @@
 <?php
 $pageTitle = 'Kiểm tra Upload File';
+require_once '/var/www/src/includes/admin/auth.php';
+requireAdminRole(['admin']);
 require_once '/var/www/src/includes/admin/header.php';
 require_once '/var/www/src/includes/admin/navbar.php';
 ?>
@@ -9,6 +11,7 @@ require_once '/var/www/src/includes/admin/navbar.php';
     <h2>Kiểm tra Upload File</h2>
  
     <form method="post" enctype="multipart/form-data">
+        <?= adminCsrfField() ?>
  
         <div class="mb-3">
             <label for="productImage" class="form-label">

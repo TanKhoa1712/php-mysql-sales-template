@@ -1,9 +1,13 @@
 <?php
 
-require_once '/var/www/src/config/session.php';
-require_once '/var/www/src/config/database.php';
+require_once '/var/www/src/includes/admin/auth.php';
 
 $pageTitle = 'Đăng nhập';
+
+if (isset($_SESSION['admin_user_id'])) {
+    header('Location: /admin/');
+    exit;
+}
 
 if (isset($_SESSION['customer_id'])) {
     header('Location: /');
@@ -14,14 +18,18 @@ $email = '';
 $errorMessage = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    requireValidAdminCsrfToken();
 
-    $email =
-        trim($_POST['email'] ?? '');
+    $submittedEmail = $_POST['email'] ?? '';
+    $email = is_string($submittedEmail)
+        ? strtolower(trim($submittedEmail))
+        : '';
 
-    $password =
-        $_POST['password'] ?? '';
+    $password = $_POST['password'] ?? '';
 
-    if ($email === '' || $password === '') {
+    if ($email === ''
+        || !is_string($password)
+        || $password === '') {
 
         $errorMessage =
             'Vui lòng nhập email và mật khẩu.';
@@ -35,6 +43,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'Email không hợp lệ.';
 
     } else {
+        $stmt = $conn->prepare(
+            'SELECT AdminID, DisplayName, PasswordHash, Role, IsActive
+             FROM admin_users
+             WHERE Email = ?'
+        );
+        $stmt->bind_param('s', $email);
+        $stmt->execute();
+        $admin = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+
+        if ($admin
+            && (int) $admin['IsActive'] === 1
+            && password_verify($password, $admin['PasswordHash'])) {
+            session_regenerate_id(true);
+
+            $_SESSION['admin_user_id'] = (int) $admin['AdminID'];
+            $_SESSION['admin_name'] = $admin['DisplayName'];
+            $_SESSION['admin_role'] = $admin['Role'];
+            $_SESSION['admin_csrf_token'] = bin2hex(random_bytes(32));
+
+            $stmt = $conn->prepare(
+                'UPDATE admin_users SET LastLoginAt = CURRENT_TIMESTAMP
+                 WHERE AdminID = ?'
+            );
+            $stmt->bind_param('i', $_SESSION['admin_user_id']);
+            $stmt->execute();
+            $stmt->close();
+
+            header('Location: /admin/');
+            exit;
+        }
 
         $sql = "
             SELECT
@@ -107,7 +146,15 @@ require_once '/var/www/src/includes/frontend/navbar.php';
 
             <p class="section-kicker mb-1">CHÀO MỪNG TRỞ LẠI</p>
             <h1 class="h3 fw-bold mb-2">Đăng nhập</h1>
-            <p class="text-muted mb-4">Đăng nhập để tiếp tục trải nghiệm mua sắm tại KhoaMart.</p>
+            <p class="text-muted mb-4">
+                Dùng tài khoản khách hàng hoặc tài khoản quản trị được cấp.
+            </p>
+
+            <?php if (isset($_GET['disabled'])): ?>
+                <div class="alert alert-warning">
+                    Tài khoản đã bị vô hiệu hóa. Vui lòng liên hệ quản trị viên.
+                </div>
+            <?php endif; ?>
 
             <?php if (isset($_GET['registered'])): ?>
 
@@ -127,6 +174,7 @@ require_once '/var/www/src/includes/frontend/navbar.php';
             <?php endif; ?>
 
             <form method="post">
+                <?= adminCsrfField() ?>
 
                 <div class="mb-3">
 

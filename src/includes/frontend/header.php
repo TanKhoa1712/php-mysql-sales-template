@@ -1,3 +1,4 @@
+<?php require_once '/var/www/src/config/session.php'; ?>
 <!DOCTYPE html>
 <html lang="vi">
 <head>

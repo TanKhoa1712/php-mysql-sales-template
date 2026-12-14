@@ -2,6 +2,8 @@
 
 $pageTitle = 'Chi tiết đơn hàng';
 
+require_once '/var/www/src/includes/admin/auth.php';
+requireAdminRole(['admin', 'staff']);
 require_once '/var/www/src/config/database.php';
 
 $orderID = isset($_GET['id'])
@@ -351,6 +353,7 @@ require_once '/var/www/src/includes/admin/navbar.php';
                         <hr>
 
                         <form method="post">
+                            <?= adminCsrfField() ?>
 
                             <div class="mb-3">
 

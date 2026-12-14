@@ -655,8 +655,6 @@ require_once '/var/www/src/includes/frontend/navbar.php';
                             ) ?> đ
                         </span>
                     </div>
-                    </main>
-
                     <a
                         href="/cart.php"
                         class="btn btn-outline-secondary mt-3"
@@ -671,6 +669,7 @@ require_once '/var/www/src/includes/frontend/navbar.php';
     </div>
 
 </div>
+</main>
 
 <?php
 require_once '/var/www/src/includes/frontend/footer.php';

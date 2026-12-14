@@ -2,6 +2,8 @@
 
 $pageTitle = 'Sửa danh mục';
 
+require_once '/var/www/src/includes/admin/auth.php';
+requireAdminRole(['admin']);
 require_once '/var/www/src/config/database.php';
 
 $error = '';
@@ -103,6 +105,7 @@ require_once '/var/www/src/includes/admin/navbar.php';
     <?php endif; ?>
 
     <form method="post">
+        <?= adminCsrfField() ?>
 
         <div class="mb-3">
 

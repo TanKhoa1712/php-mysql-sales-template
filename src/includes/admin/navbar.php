@@ -1,5 +1,6 @@
 <?php
 $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+$isAdmin = ($_SESSION['admin_role'] ?? '') === 'admin';
 ?>
 
 <nav class="navbar navbar-expand-lg admin-navbar">
@@ -40,6 +41,12 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
                 </li>
 
                 <li class="nav-item">
+                    <a class="nav-link <?= str_starts_with($currentPath, '/admin/suppliers') ? 'active' : '' ?>" href="/admin/suppliers/">
+                        Nhà cung cấp
+                    </a>
+                </li>
+
+                <li class="nav-item">
                     <a class="nav-link <?= str_starts_with($currentPath, '/admin/orders') ? 'active' : '' ?>" href="/admin/orders/">
                         Đơn hàng
                     </a>
@@ -52,6 +59,19 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
                 </li>
 
             </ul>
+
+            <div class="d-flex align-items-lg-center gap-2 ms-lg-3 mt-3 mt-lg-0">
+                <span class="small text-muted">
+                    <?= htmlspecialchars($_SESSION['admin_name'] ?? '') ?>
+                    (<?= $isAdmin ? 'Quản trị viên' : 'Nhân viên' ?>)
+                </span>
+                <form action="/admin/logout.php" method="post">
+                    <?= adminCsrfField() ?>
+                    <button class="btn btn-outline-secondary btn-sm" type="submit">
+                        Đăng xuất
+                    </button>
+                </form>
+            </div>
         </div>
     </div>
 </nav>
